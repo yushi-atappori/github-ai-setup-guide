@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><!--
---><title>GitHub × Codex × Dots｜はじめての設定と開発チームガイド</title>
+--><title>GitHub × Codex × Dots｜設定・チーム運用・Research Compassの3編ガイド</title>
 <style>
 
 :root{
@@ -649,18 +649,131 @@ break-inside:avoid}
  .at-contents{display:none}
 }
 </style>
+<style id="research-compass-style">
+@media(min-width:871px){
+ .chapterselect,.at-choices{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+.chapterlink:last-of-type[href="#part3"]{background:#f5f2ff;border-color:#cbc1e6}
+.chapterlink:last-of-type[href="#part3"]:hover{background:#ece6fb}
+.rc{--rc-ink:#202e49;--rc-mut:#405368;--rc-purple:#5c4384;--rc-green:#176457;
+ --rc-warm:#87521c;--rc-line:#d3dce5;color:var(--rc-ink)}
+.rc p{max-width:78ch}
+.rc h2{line-height:1.42;margin-bottom:.45em}
+.rc h3{color:var(--rc-ink);line-height:1.48}
+.rc h4{font-size:1rem;margin:.15em 0 .45em;line-height:1.45}
+.rc h2,.rc h3,.rc h4,.rc figcaption,.rc b{text-wrap:pretty}
+.rc .rc-top{padding:0;overflow:hidden;border-color:#c5bedb;background:#fff}
+.rc-herogrid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(220px,.85fr);align-items:stretch}
+.rc-lead{padding:clamp(20px,3.6vw,42px)}
+.rc-lead h2{font-size:clamp(1.65rem,4vw,2.6rem);line-height:1.26;letter-spacing:-.035em;margin:.24em 0 .35em}
+.rc-lead h2 span{display:block;color:var(--rc-purple);font-size:.58em;letter-spacing:.025em;margin-top:.45em}
+.rc-kicker{font-size:.82rem;font-weight:800;letter-spacing:.09em;color:var(--rc-purple);margin-bottom:.3rem}
+.rc-art{border-left:1px solid #e3ddee;display:grid;place-items:center;
+ background:linear-gradient(135deg,#f5f0fa 0%,#edf8f4 100%);padding:10px 20px;min-width:0}
+.rc-art svg{display:block;width:min(100%,340px);height:auto}
+.rc-badges{display:flex;gap:6px;flex-wrap:wrap;margin:.7rem 0 0}
+.rc-tag{display:inline-block;padding:2px 9px;border:1px solid #d5cee2;
+ border-radius:999px;background:#f9f6fc;color:#4d3569;font-weight:700;font-size:.82rem}
+.rc-nav{display:flex;flex-wrap:wrap;gap:6px;padding:12px clamp(15px,3vw,32px);
+ border-top:1px solid var(--rc-line);background:#fafbfc}
+.rc-nav a{display:inline-flex;align-items:center;min-height:44px;padding:4px 11px;
+ border:1px solid var(--rc-line);border-radius:8px;background:white;text-decoration:none;font-size:.92rem;font-weight:700}
+.rc-nav a:hover,.rc-nav a:focus-visible{background:#edf5f5;text-decoration:underline}
+.rc-sub{color:var(--rc-mut);margin-bottom:1rem}
+.rc-figure{margin:1.15rem 0 1.35rem;padding:clamp(13px,2vw,24px);
+ border:1px solid var(--rc-line);border-radius:15px;background:#fbfcfd;scroll-margin-top:15px}
+.rc-figure figcaption{font-weight:800;line-height:1.42;margin-bottom:.45rem;font-size:1.1rem}
+.rc-id{display:inline-grid;place-items:center;background:var(--rc-ink);color:#fff;
+ border-radius:7px;padding:3px 8px;font-size:.8rem;margin:0 .5em .2em 0;letter-spacing:.06em}
+.rc-grid,.rc-cards,.rc-pair,.rc-route{display:grid;gap:12px;align-items:stretch}
+.rc-grid,.rc-cards{grid-template-columns:repeat(3,minmax(0,1fr))}
+.rc-pair,.rc-route{grid-template-columns:repeat(2,minmax(0,1fr))}
+.rc-cell{padding:13px;border:1px solid #c7d5dd;border-radius:11px;background:white;min-width:0}
+.rc-cell p,.rc-step p,.rc-hop p{margin:0;color:var(--rc-mut)}
+.rc-cell ul{margin:.35em 0 0}
+.rc-cell h3,.rc-cell h4{margin:0 0 .28em}
+.rc-ribbon{margin:.85em 0 .35em;font-weight:800;color:var(--rc-purple)}
+.rc-flow,.rc-road,.rc-proof,.rc-checklist{padding:0;margin:0;list-style:none}
+.rc-flow,.rc-proof{display:grid;gap:0}
+.rc-flow li,.rc-proof li{margin:0;position:relative}
+.rc-step,.rc-hop{display:grid;grid-template-columns:2.4em minmax(0,1fr);gap:12px;
+ align-items:start;padding:11px;border:1px solid #cbd8d8;border-radius:9px;background:#fff}
+.rc-step i,.rc-hop i,.rc-road i{font-style:normal;border-radius:50%;color:white;
+ font-weight:800;display:grid;place-items:center;background:var(--rc-green);height:2.1em;width:2.1em}
+.rc-flow li:not(:last-child)::after,.rc-proof li:not(:last-child)::after{
+ content:"↓";display:block;margin-left:19px;font-size:1.05em;line-height:1.45;color:var(--rc-green);font-weight:800}
+.rc-cards .rc-cell{border-top:4px solid #5b7771}
+.rc-cards .rc-cell:nth-child(2){border-top-color:#b67a40}
+.rc-cards .rc-cell:nth-child(3){border-top-color:#8b74a6}
+.rc-sign{font-size:.77rem;text-transform:uppercase;letter-spacing:.07em;
+ color:var(--rc-purple);font-weight:800;margin-bottom:.25em}
+.rc-note,.rc-caution{padding:12px 15px;border-left:4px solid #6c9491;background:#edf6f3;border-radius:5px;margin:1em 0}
+.rc-caution{border-color:#b97927;background:#fff4e1;color:#5d3d1f}
+.rc-note p,.rc-caution p{margin:0}
+.rc-route-art{display:block;width:86px;max-width:28%;height:auto;margin:0 0 .32rem}
+.rc-route .rc-cell{border-top:4px solid #258673}
+.rc-route .rc-cell+div{border-top-color:#795e9b}
+.rc-hop i{background:var(--rc-purple)}
+.rc-road{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:12px}
+.rc-road li{border-top:4px solid #73749e;background:#f2f1f7;border-radius:6px;
+ padding:12px 9px;margin:0;min-width:0;font-size:.93rem}
+.rc-road i{background:#655682;margin-bottom:.4em}
+.rc-road b{display:block;margin-bottom:.2em}
+.rc details{background:#fff;border:1px solid var(--rc-line);border-radius:10px;
+ margin:.7rem 0;padding:0 13px}
+.rc details>summary{cursor:pointer;min-height:44px;padding:10px 0;font-weight:750;
+ color:#354962;line-height:1.45}
+.rc details[open]>summary{margin-bottom:6px;border-bottom:1px solid #e1e6eb}
+.rc details>div{padding:.1em 0 .8em}
+.rc details>div p:last-child{margin-bottom:0}
+.rc dl{margin:0}
+.rc dt{font-weight:750;margin:.7em 0 .14em;color:#213549}
+.rc dd{margin:0 0 .4em;color:var(--rc-mut)}
+.rc-links{padding-left:1.25em}
+.rc-checklist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.rc-checklist li{margin:0}
+.rc-checklist label{display:flex;gap:9px;align-items:flex-start;min-height:44px;padding:9px 11px;
+ border:1px solid var(--rc-line);border-radius:8px;background:white;cursor:pointer}
+.rc-checklist input{width:19px;height:19px;margin:.19em 0 0;flex:none;accent-color:#5b477a}
+.rc-state{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:1em}
+.rc-state progress{max-width:100%;width:9em;accent-color:var(--rc-purple)}
+.rc-state button{margin-left:auto;background:#fff;border:1px solid #adbfc9;border-radius:8px;padding:6px 12px}
+.rc .rc-bottom{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center}
+.rc-bottom a,.rc-links a{display:inline-flex;align-items:center;min-height:44px}
+@media(max-width:870px){
+ .rc-road{grid-template-columns:1fr}
+ .rc-road li{display:grid;grid-template-columns:2.2em 1fr;gap:0 .5em;align-items:center;border-top:0;border-left:4px solid #73749e}
+ .rc-road i{grid-row:span 2;margin:0}
+ .rc-road b{margin:0}
+ .rc-road span{grid-column:2}
+}
+@media(max-width:700px){
+ .rc-herogrid,.rc-grid,.rc-cards,.rc-pair,.rc-route,.rc-checklist{grid-template-columns:1fr}
+ .rc-art{border-left:0;border-top:1px solid #e3ddee;padding:0;max-height:167px}
+ .rc-art svg{max-width:245px;max-height:158px}
+ .rc-state button{margin-left:0}
+}
+@media print{
+ .rc .rc-nav,.rc-state button{display:none}
+ .rc .rc-art{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .rc .rc-top,.rc-figure{box-shadow:none}
+ .rc li,.rc-cell{break-inside:avoid}
+}
+</style>
 </head><body>
-<header id="top"><div class="label">ChatGPT Plusの方へ · 2026年12月29日公式資料確認</div><h1>GitHub × Codex × Dots<br><span>AI開発のはじめ方</span></h1><!--
---><p>セットアップと開発チームの構築を、どちらも初心者向けに説明します。最初から読み進める必要はありません。知りたいテ<!--
--->ーマを選んでください。</p></header>
+<header id="top"><div class="label">ChatGPT Plusの方へ · 3つの独立したガイド</div><h1>GitHub × Codex × Dots<br><span>AI開発のはじめ方</span></h1><!--
+--><p>設定する、チームを組む、研究ツールを企画する。知りたいテーマから選べます。</p></header>
 <main class="wrap"><section class="card" aria-labelledby="choose"><h2 id="choose">学びたい大項目を選ぶ</h2><div class="chapterselect"><!--
 --><a class="chapterlink" href="#part1"><small>第1編 · セットアップ</small><b>SkydiveでGitHub・Codex・Dotsを設定</b><span>登録、リポジトリ作成、編集<!--
 -->権限の付与、最初のPR試験。未登録・未接続の人向け。</span></a><a class="chapterlink" href="#part2"><small>第2編 · 開発運用</small><b>DOTSサブ<!--
 -->エージェント開発チームを作る</b><span>指示役・実行役・独立レビュー役の仕組みを構築し、1件の試行から定期実行へ。接続済み<!--
--->の人はここから。</span></a></div><p class="mini">2つの大項目は独立しています。章ごとのチェックは別に保存されます。途中から学ぶ<!--
--->こともできます。</p>
+-->の人はここから。</span></a>
+<a class="chapterlink" href="#part3"><small>第3編 · プロジェクト方針</small>
+<b>Research Compassを設計する</b>
+<span>論文の収集から根拠の確認まで、何を作り、何を人が決めるかを図で読む。</span></a>
+</div><p class="mini">3つの大項目は独立しています。第1・2編の完了チェックと第3編の読了メモは別々に保存されます。</p>
 <details class="at-contents">
-<summary>図解から選ぶ（全9図）</summary>
+<summary>図解から選ぶ（全13図）</summary>
 <div class="at-choices">
 <div><b>第1編：セットアップの4図</b>
 <a href="#atlas-a1">A1　最初の4動作</a>
@@ -674,6 +787,12 @@ break-inside:avoid}
 <a href="#atlas-b3">B3　独立レビューの出口</a>
 <a href="#atlas-b4">B4　定時に進める条件</a>
 <a href="#atlas-b5">B5　3か所の停止</a>
+</div>
+<div><b>第3編：プロジェクト方針の4図</b>
+<a href="#atlas-c1">C1　誰が何をするか・保存先</a>
+<a href="#atlas-c2">C2　検索と全件集計の分岐</a>
+<a href="#atlas-c3">C3　主張から原典に戻る</a>
+<a href="#atlas-c4">C4　開発の5段階</a>
 </div>
 </div>
 </details>
@@ -2110,8 +2229,298 @@ Dotだけを止めても、委任先や次の予定は自動で止まるとは�
 -->に確認でき、停止・再開の条件を決めている。</li></ul><p class="mini">本編は運用設計・公式資料に基づく手順案です。各個人のアカ<!--
 -->ウント利用可否、実験、モデル指定の実効性、スケジュール保存、実機テストを代行・実施したことは意味しません。機能の最<!--
 -->新情報とご自身の画面を優先してください。</p><p><a href="#top">大項目の選択へ戻る</a> · <a href="#part1">第1編の入口</a> · <!--
---><a href="#part2">第2編の入口</a></p></section></article></main>
-<footer>GitHub × Codex × Dots｜初心者向けセットアップと開発チーム運用 · 実行者の目視・承認を優先</footer>
+--><a href="#part2">第2編の入口</a></p></section></article>
+<article class="rc" aria-labelledby="part3-title">
+<section class="card rc-top" id="part3">
+<div class="rc-herogrid">
+<div class="rc-lead">
+<div class="rc-kicker">第3編　｜　プロジェクト方針</div>
+<h2 id="part3-title">Research Compass<span>論文の結論から、原文に戻れる仕組みへ</span></h2>
+<p>「この結論は、どの論文のどこに書いてある？」に答えられる文献調査ツールの設計案です。論文を集める仕事は機械に、解釈<!--
+-->を確認する仕事は研究者に残します。</p>
+<div class="rc-badges"><span class="rc-tag">仮称・要件 v0.1</span><span class="rc-tag">企画段階／実装・試験結果は対象外</span><span class="rc-tag">対象<!--
+-->：個人・小規模研究チーム</span></div>
+</div>
+<div class="rc-art">
+<svg viewBox="0 0 340 220" role="img" aria-labelledby="rc-art-title rc-art-desc" xmlns="http://www.w3.org/2000/svg">
+<title id="rc-art-title">根拠を探す研究コンパス</title>
+<desc id="rc-art-desc">左の開いた文献の根拠箇所と、右のコンパスを紫の点線で結んだ図。</desc>
+<g fill="none" stroke="#b6d1c8" stroke-width="1" opacity=".75">
+<path d="M7 140C45 143 71 116 39 86S29 25 70 17M13 154c70 5 86-44 53-72S52 33 82 25"/>
+<path d="M219 17c57 32 5 39 39 59s67 8 75 31M224 5c72 45 16 43 42 60s55 3 76 29"/>
+<path d="M193 208c20-30 2-47 41-54s61 23 92-21M216 214c11-24 7-41 36-39s45 15 76-10"/>
+</g>
+<g transform="rotate(-6 123 126)">
+<path d="M36 65q1-9 11-9h145q7 0 8 8v99q0 8-9 10H52q-13 0-16-12z" fill="#496663" stroke="#254a48" stroke-width="3"/>
+<path d="M48 59h145l-2 100H49q-8-1-9 4V68q0-8 8-9z" fill="#fff9e9" stroke="#385d57" stroke-width="2"/>
+<path d="M51 154h136m-132-7h126m-128-6h124" fill="none" stroke="#a5ae94" stroke-width="1.4"/>
+<path d="M55 47q29-6 61 4 34-16 73-12l-2 100q-38-5-73 10-26-12-58-6z" fill="#fffcf4" stroke="#3a5e5a" stroke-width="2.5"/>
+<path d="M116 51l-2 98m-45-83q14-3 32 2m-32 9q16-3 31 2m-31 9q13-2 26 1" fill="none" stroke="#84938a" stroke-width="2" stroke-linecap="round"/>
+<path d="M130 65l40-5m-39 15 34-4m-35 13 42-5m-41 14 20-2" fill="none" stroke="#84938a" stroke-width="2" stroke-linecap="round"/>
+<path d="M128 98l42-5 1 10-43 5z" fill="#edbf68"/>
+<path d="M131 102l33-4" fill="none" stroke="#775831" stroke-width="1.6" stroke-linecap="round"/>
+<path d="M159 41l13-1-1 20-6-4-6 6z" fill="#b86847"/>
+</g>
+<g fill="none" stroke="#684e8a" stroke-width="2.5" stroke-linecap="round">
+<path d="M157 116c-12 50 64 68 87 21" stroke-dasharray="2 7"/>
+<circle cx="157" cy="116" r="4" fill="#f5d79d"/>
+</g>
+<g transform="rotate(12 249 104)">
+<circle cx="249" cy="48" r="8" fill="none" stroke="#52615d" stroke-width="4"/>
+<circle cx="250" cy="111" r="51" fill="#3c5958" opacity=".25"/>
+<circle cx="249" cy="104" r="53" fill="#dbac66" stroke="#564b42" stroke-width="3"/>
+<circle cx="249" cy="104" r="46" fill="#fff9e9" stroke="#766444" stroke-width="2"/>
+<circle cx="249" cy="104" r="37" fill="none" stroke="#d2d7c7" stroke-width="1"/>
+<g stroke="#626f63" stroke-width="2" stroke-linecap="round">
+<path d="M249 62v9m0 66v9m-42-42h9m66 0h9m-72-30 4 4m52 52 4 4m0-60-4 4m-52 52-4 4"/>
+</g>
+<path d="M258 70l-4 39-16 26 5-37z" fill="#41867a" stroke="#3b5753" stroke-width="1.5"/>
+<path d="M258 70l-4 39-11-11z" fill="#8c5f81" stroke="#5d4766" stroke-width="1.4"/>
+<circle cx="249" cy="104" r="4" fill="#f4cb82" stroke="#4b4843" stroke-width="1.4"/>
+</g>
+<g fill="#816b90" opacity=".8"><circle cx="189" cy="23" r="2"/><circle cx="70" cy="179" r="2"/>
+<path d="M302 159l1.5 4.5 4.5 1.5-4.5 1.5-1.5 4.5-1.5-4.5-4.5-1.5 4.5-1.5z"/>
+</g>
+</svg>
+</div></div>
+<nav class="rc-nav" aria-label="第3編の目次">
+<a href="#rc-policy">① 役割と保存先</a>
+<a href="#rc-method">② 読み方と原文照合</a>
+<a href="#rc-plan">③ 作る順番</a>
+<a href="#rc-goal">④ 受け入れ条件</a>
+</nav>
+</section>
+<section class="card" id="rc-policy">
+<div class="rc-kicker">01　｜　方針を決める</div>
+<h2>最初は、1テーマの調査を再現できればいい</h2>
+<p class="rc-sub">別の研究者が同じ問いを引き継ぎ、何を探し、なぜ採り、どこを読んだか確かめられることが目標です。第1・2編を<!--
+-->終えていなくても、この企画はここから読めます。</p>
+<div class="rc-grid">
+<div class="rc-cell"><div class="rc-sign">収集の方針</div><h3>一覧は機械が集める</h3><p>公開された公式のデータ取得窓口（API）を優先。手作<!--
+-->業の検索や画面の自動収集を基盤にしません。</p></div>
+<div class="rc-cell"><div class="rc-sign">分析の方針</div><h3>数える人と読む人を分ける</h3><p>Pythonは重複除去・集計など同条件で再現できる<!--
+-->処理。Codexは文章の解釈案を作り、採否と結論は人が決めます。</p></div>
+<div class="rc-cell"><div class="rc-sign">運用の方針</div><h3>小さく非公開で始める</h3><p>原本・記録・検索用の索引は別々に保存。初期は既<!--
+-->存契約のCodexを手動で使い、新しいAI API契約を必須にしません。</p></div>
+</div>
+<figure class="rc-figure" id="atlas-c1" aria-labelledby="rc-c1-title">
+<figcaption id="rc-c1-title"><span class="rc-id">C1</span> どこで、誰が、何をする？</figcaption>
+<p class="rc-sub">上から順に「条件を決める → 集める → 読む → 確かめる」。各段に、次の人へ渡すものを示しました。</p>
+<ol class="rc-flow">
+<li><div class="rc-step"><i aria-hidden="true">1</i><div><h4>研究者 → GitHub：検索条件を渡す</h4><p>テーマ、検索式、期間、言語、採る・除く基<!--
+-->準、上限件数を設定ファイルか許可されたIssue（課題票）へ。まずは非公開リポジトリを1つ使います。</p></div></div></li>
+<li><div class="rc-step"><i aria-hidden="true">2</i><div><h4>GitHub Actions → Python：文献を集める</h4><p>手動または定期で起動。OpenAlexを中心に書誌<!--
+-->を取り、Crossref等でDOI・版を照合します。追加・更新分を見つけ、重複を除き、許諾を確認した本文だけ取得・構造化します。<!--
+--></p></div></div></li>
+<li><div class="rc-step"><i aria-hidden="true">3</i><div><h4>Codex → 分析記録：1論文ずつ根拠付きで読む</h4><p>初期は研究者が手動で依頼。許可<!--
+-->された本文と書誌から、目的・対象・方法・結果・限界の候補を抜き、各項目に原文の場所を添えます。</p></div></div></li>
+<li><div class="rc-step"><i aria-hidden="true">4</i><div><h4>研究者 → 報告書：原文を照合し、公開範囲を決める</h4><p>研究の違いを比較し、重<!--
+-->要な主張を出典まで戻って確認。結果はまず非公開で保存します。外部には利用条件上公開でき、研究者が公開を承認した成果<!--
+-->物だけを出します。</p></div></div></li>
+</ol>
+<div class="rc-ribbon">保存先は用途で3つに分ける</div>
+<div class="rc-cards">
+<div class="rc-cell"><div class="rc-sign">台帳｜残す</div><h4>非公開リポジトリ</h4><p>書誌、分析JSON、原本の所在一覧、検索式、採否理由、実<!--
+-->行履歴、レポート。変更点を追えます。</p></div>
+<div class="rc-cell"><div class="rc-sign">書庫｜守る</div><h4>手元または制限ストレージ</h4><p>許諾のあるPDF・XMLと大容量データ。紙面の版、<!--
+-->保存先、照合用ハッシュを台帳に記録。原本はGitに一括投入しません。</p></div>
+<div class="rc-cell"><div class="rc-sign">索引｜作り直せる</div><h4>SQLite／FTS5</h4><p>キーワード検索用に台帳から作る派生物。元記録を別に残<!--
+-->すので、検索索引が壊れても再作成できます。</p></div>
+</div>
+</figure>
+<div class="rc-note"><p><strong>PCを閉じても動く範囲：</strong>クラウドから取得できる書誌の収集などです。Actionsの実行環境は一時的で<!--
+-->、時刻どおりの起動は保証されません。PCにだけある原本は、PCがオフなら読めません。</p></div>
+<div class="rc-caution"><p><strong>この企画でしないこと：</strong>有料本文の制限回避、すべてのPDFの公開保存、根拠のない推測の補完、AI<!--
+-->による採否や結論の最終決定。</p></div>
+<details><summary>資料ごとの利用許可は、3つ別々に確認する</summary><div>
+<ol><li><b>取得・保存してよいか。</b> 公開された書誌と、PDF本文の利用条件は別です。ライセンス、権利者、入手元、版を記録しま<!--
+-->す。</li><li><b>AIサービスへ送ってよいか。</b> ローカル保存はローカルAI処理ではありません。外部送信不可なら送らず、手元で<!--
+-->の照合か許可済みの方法に限ります。</li><li><b>第三者へ再配布してよいか。</b> 取得可能でも再配布可とは限りません。原本・<!--
+-->長い抜粋・個人情報・未公開資料は公開一覧に入れません。</li></ol>
+<p>許可が不明なら書誌と理由だけ登録。非公開リポジトリも「何を入れてもよい場所」ではありません。</p>
+</div></details>
+<details><summary>収集データの候補と、運用で守る境界</summary><div>
+<dl>
+<dt>主な書誌情報と照合</dt><dd><a href="https://help.openalex.org/api/">OpenAlex API</a>（候補一覧）＋ <!--
+--><a href="https://www.crossref.org/documentation/retrieve-metadata/rest-api/">Crossref REST API</a>（DOI、訂正・撤回などの登録情報）。情報がないだけ<!--
+-->で「撤回なし」と扱いません。</dd>
+<dt>分野ごとに足す</dt><dd><a href="https://www.semanticscholar.org/">Semantic Scholar</a> は関連・引用関係、<a href="https://pubmed.ncbi.nlm.nih.gov/">PubMed<!--
+--></a>／<a href="https://europepmc.org/">Europe PMC</a> は生物医学、<a href="https://arxiv.org/">arXiv</a> はプレプリント、<a href="https://cir.nii.ac.jp/">CiN<!--
+-->ii Research</a>／<a href="https://www.jstage.jst.go.jp/">J-STAGE</a> は国内資料。<a href="https://scholar.google.com/">Google Scholar</a> は手動の補助です。<!--
+--></dd>
+<dt>自動処理の鍵を絞る</dt><dd>Issueによる起動は許可ユーザーだけ。Issueの自由文・論文本文・外部の書誌情報は資料であり、命令<!--
+-->ではありません。「別の送信先へ出す」と書いてあっても送信先・公開範囲を変えません。APIキーはActions Secrets等に置き、コー<!--
+-->ド・ログ・成果物へ出しません。</dd>
+<dt>失敗しても続きを再現する</dt><dd>API制限には待機・再試行を使い、取得位置を記録。件数・本文サイズ・実行時間に上限を設け<!--
+-->、タイムアウトと同時書き込みにも備えます。中断後に重複なく再開できるか、バックアップから台帳を復元できるかまで試し<!--
+-->ます。</dd>
+<dt>公開画面は独立した出口</dt><dd><a href="https://docs.github.com/pages">GitHub Pages</a> は静的表示用です。サーバー側のPython・AI処理、APIキ<!--
+-->ーの保管、閲覧者の認証をPages自体に任せません。非公開リポジトリでもサイトが公開される場合があります。許可リストにあ<!--
+-->る成果だけ配置し、限定共有には認証付きの閲覧手段を選びます。</dd>
+</dl></div></details>
+</section>
+<section class="card" id="rc-method">
+<div class="rc-kicker">02　｜　調べ方を選ぶ</div>
+<h2>質問が違えば、読む論文の範囲も違う</h2>
+<figure class="rc-figure" id="atlas-c2" aria-labelledby="rc-c2-title">
+<figcaption id="rc-c2-title"><span class="rc-id">C2</span> 「探したい」と「全体を数えたい」の分かれ道</figcaption>
+<div class="rc-route">
+<div class="rc-cell"><svg class="rc-route-art" aria-hidden="true" focusable="false" viewBox="0 0 104 68">
+<g stroke="#355851" stroke-width="2" stroke-linejoin="round">
+<path d="M8 14l40-3 3 45-41 3z" fill="#e1eee6"/><path d="M17 9l42 4-4 44-42-4z" fill="#fffaf1"/>
+<path d="M24 20l25 3m-26 5 19 2m-20 5 14 2" fill="none" stroke="#84988b"/>
+<circle cx="62" cy="33" r="15" fill="#d4eee9"/><circle cx="62" cy="33" r="10" fill="#f6fbf8"/>
+<path d="M73 44l17 13-4 5-17-14z" fill="#c49b67"/><path d="M56 34q1-6 6-7" fill="none" stroke="#8fb8aa"/>
+</g></svg>
+<div class="rc-sign">ルート A　｜　一部を深く</div><h3>「この問いに近い論文は？」</h3><p>書誌・キーワード・絞り込みで候補を取り出<!--
+-->し、該当箇所を原文で読みます。将来は似た意味の箇所を探し、出典付きで答える検索（RAG）も候補。</p><div class="rc-ribbon">出口<!--
+-->：候補一覧＋根拠箇所</div></div>
+<div class="rc-cell"><svg class="rc-route-art" aria-hidden="true" focusable="false" viewBox="0 0 104 68">
+<g stroke="#5e5278" stroke-width="2" stroke-linejoin="round">
+<path d="M11 15l32-4 5 40-33 5z" fill="#dfd9ee"/><path d="M17 10l31 2-3 43-31-2z" fill="#fffaf1"/>
+<path d="M22 19l19 2m-20 5 17 1m-17 5 14 1" fill="none" stroke="#958797"/>
+<path d="M48 15h41v40H48z" fill="#f5f1fb"/><path d="M54 48l.3-9h6v9zm11 0V31h6v17zm11 0V22h6v26z" fill="#9f91be"/>
+<path d="M47 56h45" fill="none" stroke="#5e5278"/>
+</g></svg>
+<div class="rc-sign">ルート B　｜　全件を同じ基準で</div><h3>「採った研究全体では？」</h3><p>先に採択基準を決め、採択した全件をPytho<!--
+-->nで数えます。分母、欠測、除外理由、対象・測定条件の違いを表に残します。</p><div class="rc-ribbon">出口：全件の比較表＋件数<!--
+--></div></div>
+</div>
+<p class="rc-note"><strong>境界：</strong>検索上位だけから「研究全体の傾向」とは言いません。系統的レビューでは除外も含め全件の経<!--
+-->路を記録し、メタ解析は研究同士を比較できると専門家が判断した場合だけ、統計プログラムで行います。</p>
+</figure>
+<figure class="rc-figure" id="atlas-c3" aria-labelledby="rc-c3-title">
+<figcaption id="rc-c3-title"><span class="rc-id">C3</span> 結論から原典へ、3つの札を逆にたどる</figcaption>
+<p class="rc-sub">架空の教材例です。実在の論文、DOI、観測結果を示すものではありません。</p>
+<ol class="rc-proof">
+<li><div class="rc-hop"><i aria-hidden="true">1</i><div><h4>報告書の主張札</h4><p>「教材Aは路面温度を日なた・日陰に分けて測った」。その横に<!--
+-->、裏付けの札「根拠A-1」を付けます。</p></div></div></li>
+<li><div class="rc-hop"><i aria-hidden="true">2</i><div><h4>分析記録の根拠札</h4><p>根拠A-1 → 教材A・本文版・2ページ「方法」第1段落。閲覧した<!--
+-->版と記録した日を残します。実運用では実在を確認した書誌・DOI等をリンクします。</p></div></div></li>
+<li><div class="rc-hop"><i aria-hidden="true">3</i><div><h4>原典を開いて照合</h4><p>その箇所が主張を裏付けるか、人が確認。方法しか書いてい<!--
+-->なければ、温度差や因果関係を付け足しません。照合前は「未確認」です。</p></div></div></li>
+</ol></figure>
+<details><summary>1論文に何を記録する？　未記載・抄録のみの扱い</summary><div>
+<dl>
+<dt>同じ論文を指せる情報</dt><dd>論文ID、書誌・DOI、版、取得元、本文か抄録か、査読・訂正・撤回の状態。プレプリントと出版版<!--
+-->は区別します。</dd>
+<dt>比較に使える情報</dt><dd>研究目的、デザイン、対象・標本数、方法、結果、効果量と単位・信頼区間、限界、利益相反。報告さ<!--
+-->れていない数は0でなく「未記載（null）」、確認できない状態は「不明（unknown）」です。</dd>
+<dt>読み返せる証拠</dt><dd>主張ID、ページ・節・段落または表番号、必要最小限の許可された根拠、照合状態、分析の実行ID。電子<!--
+-->資料にページがなければ節と段落等を使います。抄録しかないなら「抄録のみ」と表示し、全文の詳細を推測しません。</dd>
+<dt>品質と解釈</dt><dd>書誌の実在、項目形式、主張と原文、査読・撤回等の表示を確認。相関と因果、条件差と矛盾、検索で未発見<!--
+-->と研究が存在しないことを区別します。</dd>
+</dl></div></details>
+</section>
+<section class="card" id="rc-plan">
+<div class="rc-kicker">03　｜　作る順番</div>
+<h2>まずは台帳。賢い検索やダッシュボードは後で</h2>
+<figure class="rc-figure" id="atlas-c4" aria-labelledby="rc-c4-title">
+<figcaption id="rc-c4-title"><span class="rc-id">C4</span> 5段階の開発ロードマップ</figcaption>
+<p class="rc-sub">自動化の多さではなく、各段で「確認できるもの」が増える順です。以下は試作計画で、実装・納期・性能の保証で<!--
+-->はありません。</p>
+<ol class="rc-road">
+<li><i aria-hidden="true">1</i><b>集める</b><span>テーマ1件の書誌台帳。手動・定期で差分更新する。</span></li>
+<li><i aria-hidden="true">2</i><b>読み解く</b><span>許可した本文と構造化記録。各主張に根拠位置を付ける。</span></li>
+<li><i aria-hidden="true">3</i><b>比べる</b><span>全件の比較表・統計・出典付きレポート。</span></li>
+<li><i aria-hidden="true">4</i><b>探せる</b><span>まずキーワードで再発見。意味検索・RAGは後から足す。</span></li>
+<li><i aria-hidden="true">5</i><b>運用を広げる</b><span>必要が出てから閲覧画面、通知や自動AIを検討する。</span></li>
+</ol>
+</figure>
+<h3>作る順番と、運用をどこまで任せるかは別の判断</h3>
+<div class="rc-cards">
+<div class="rc-cell"><div class="rc-sign">レベル 1　｜　初期案</div><h4>収集は自動、分析は手動</h4><p>Actions＋Pythonが収集し、人が契約済みCode<!--
+-->xを起動。追加AI APIの課金は前提にしません。Actions・保存先・書誌APIにも個別の枠があり、全体の「無料」は保証しません。</p><!--
+--></div>
+<div class="rc-cell"><div class="rc-sign">レベル 2　｜　任意</div><h4>分析も自動で回す</h4><p>認証方法、モデル、1回の上限、月予算、停止条<!--
+-->件を承認してから。Plusの手動利用枠をActionsの無人AIにそのまま使えるとは限りません。</p></div>
+<div class="rc-cell"><div class="rc-sign">レベル 3　｜　任意</div><h4>チームの共通基盤にする</h4><p>人数・機密性・容量に合わせ、制限付き<!--
+-->原本ストレージ、外部DB、認証付き閲覧画面、バックアップを設計します。</p></div>
+</div>
+<details><summary>機能を選ぶ：初期に必要なもの／後から広げるもの（F01–F20）</summary><div>
+<dl>
+<dt>初期必須：集める・読む（F01–F07）</dt><dd>F01 テーマと条件、F02 手動・定期・差分取得、F03 重複除去と版の区別、F04 許諾のあ<!--
+-->る本文取得と失敗理由、F05 ページ・節・段落・図表の構造化、F06 個別論文の分析記録、F07 書誌・DOI等・該当箇所による引用確<!--
+-->認。</dd>
+<dt>初期必須：比べる・探す・追う（F08–F10、F15の基礎、F16、F19）</dt><dd>F08 横断比較、F09 全件の統計と図表、F10 キーワード検索・<!--
+-->絞り込み、F15 研究デザイン・偏り・査読や撤回を点検する基礎、F16 Markdown・HTML・JSON等の出力、F19 検索・採否・分析の履歴。<!--
+--></dd>
+<dt>拡張（F11–F14、F17、F20）</dt><dd>F11 出典付きの検索回答（RAG）、F12 引用関係、F13 条件差・不一致の検討、F14 研究が手薄かもし<!--
+-->れない領域の候補、F17 PC・スマホの閲覧画面（収集済み・新着・解析済み・未処理・エラー、検索・比較表・図・原文リンク）<!--
+-->、F20 系統的レビュー支援。研究ギャップは断定しません。</dd>
+<dt>任意（F18）</dt><dd>新着・失敗の通知。Slack等への通知先・表示内容は、機密性と相手を確認してから決めます。</dd>
+</dl></div></details>
+<details><summary>実装候補・既存サービス・開発チームの位置づけ</summary><div>
+<dl>
+<dt>最初に試す組合せ</dt><dd>Python（取得・規則・集計）、OpenAlex＋Crossref、SQLite／FTS5、既存Codexの手動分析、GitHub Actions。日本語の検<!--
+-->索語分割やPDFの識別精度は実資料で試します。</dd>
+<dt>必要になったら差し替える</dt><dd>本文構造化はDocling・PyMuPDF・GROBID・lxml、統計はpandas・SciPy・statsmodels、意味検索はsentence-transfor<!--
+-->mers＋FAISS、引用網はNetworkXなどが候補。導入実績を示す一覧ではありません。</dd>
+<dt>規模で変わる保存負担</dt><dd>仮にPDFが平均3 MBなら100件で約0.3 GB、1,000件で約3 GB、10,000件で約30 GB。索引・バックアップは別です<!--
+-->。大きな原本やベクトル索引はGit履歴に詰め込みません。</dd>
+<dt>既存手段で足りる場合</dt><dd>書誌の整理が主なら<a href="https://www.zotero.org/">Zotero</a>、少数資料を試すなら<!--
+--><a href="https://notebooklm.google.com/">Googleのノート型ツール</a>（要件案の名称：NotebookLM）や<a href="https://elicit.com/">Elicit</a>、引用をた<!--
+-->どるなら<a href="https://www.researchrabbit.ai/">ResearchRabbit</a>も比較候補。機密性優先ならローカルモデルも候補ですが、品質・機器要<!--
+-->件は検証が必要です。</dd>
+<dt>DOTSは開発を助ける役</dt><dd>必要なら指示役が収集・分析・画面・独立検査の開発課題を分担し、Issueと変更提案（PR）で確認し<!--
+-->ます。<a href="#astra-policy">第2編のGPT-6.2 Astra Max固定</a>はDOTS開発サブエージェントのルールです。研究内容の分析モデルを固定し<!--
+-->たり、有料APIを承認したりするものではありません。</dd>
+</dl></div></details>
+</section>
+<section class="card" id="rc-goal">
+<div class="rc-kicker">04　｜　試作品の受け入れ条件</div>
+<h2>「動いた」ではなく、何を確かめたら合格か</h2>
+<p class="rc-sub">下記は初期版の受け入れ案です。この資料には試験結果は含まれていません。自動テストの合格だけでなく、採った<!--
+-->論文と原文を人が照合して判定します。</p>
+<div class="rc-pair">
+<div class="rc-cell"><h3>① 同じ調査を再開できる</h3><p>テーマ1件を手動と定期で実行。再実行で同一文献は増えず、版違いは消えない<!--
+-->こと。API障害／本文未取得／解析失敗を区別し、中断後・別の実行環境でも台帳と記録から再開・再解析できること。</p></div>
+<div class="rc-cell"><h3>② 取り違えや誤読を数えられる</h3><p>試行は10〜30件を人手照合する案。書誌・抽出項目・重要な主張と原文位<!--
+-->置を1件ずつ確認し、照合件数と不一致件数を記録。「抄録のみ」「撤回」「不明」「未確認」を見分けられること。</p></div>
+<div class="rc-cell"><h3>③ 変化の理由を説明できる</h3><p>検索条件・日時、採否理由、原本の版・ハッシュ、モデル・指示の版、コード<!--
+-->のコミット、実行IDを記録。重要な差分は人が確認し、元の入力と結果を区別して残すこと。</p></div>
+<div class="rc-cell"><h3>④ 許可と費用の外に出ない</h3><p>キー・機密文書・無許諾原本がGit・ログ・公開サイトにないこと。権利者の許<!--
+-->諾・利用規約・所属先のルールで認められた原文だけ扱うこと。初期は追加AI APIを必須にせず、従量課金は利用者が上限と停止<!--
+-->条件を明示承認してから始めます。</p></div>
+</div>
+<div class="rc-note"><p><strong>最初の打ち合わせ：</strong>①研究テーマと対象言語・期間・採否基準、②初回の件数、③原本を置く場所<!--
+-->とAIへ渡せる範囲、④比較に必要な品質と許容する不一致、⑤共有相手と費用上限を決めます。合意後に1テーマの手動収集から<!--
+-->試します。</p></div>
+<details><summary>判断時に確認する公式窓口</summary><div>
+<ul class="rc-links">
+<li><a href="https://docs.github.com/actions">GitHub Actions</a> ／ <!--
+--><a href="https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule">スケジュール実行の条件</a></li>
+<li><a href="https://docs.github.com/billing">GitHub料金・利用枠</a> ／ <a href="https://help.openalex.org/access/">OpenAlexのアクセス・利用条件</a></li>
+<li><a href="https://github.com/openai/codex">Codexの公式リポジトリ</a> ／ <a href="https://github.com/openai/codex-action">将来の自動化候補：Codex GitHub Ac<!--
+-->tion</a></li>
+</ul>
+<p>契約、APIキー、上限、利用条件、各サイトの公開範囲は変わります。導入・自動化・公開の直前に確認し、承認なしで課金や公<!--
+-->開を始めません。</p>
+</div></details>
+<h3>自分用の読了メモ</h3>
+<p>この第3編を読んだ印だけです。実装済み・検収合格や外部公開の承認にはなりません。</p>
+<ul class="rc-checklist">
+<li><label><input type="checkbox" data-rc-step="ownership">誰が決め、どこに保存するかを確認した</label></li>
+<li><label><input type="checkbox" data-rc-step="proof">検索と全件集計、原文照合の違いを確認した</label></li>
+<li><label><input type="checkbox" data-rc-step="road">初期必須と後に回す機能を確認した</label></li>
+<li><label><input type="checkbox" data-rc-step="gate">試験案と、まだ決める必要がある点を確認した</label></li>
+</ul>
+<div class="rc-state">
+<progress id="rc-progress" max="4" value="0" aria-label="第3編の読了数"></progress>
+<b id="rc-status" aria-live="polite">0 / 4 読了</b>
+<button type="button" id="rc-reset">第3編の読了だけ解除</button>
+</div>
+<noscript><p>JavaScriptが無効のときも本文・図解は読めます。読了数の更新と保存は動作しません。</p></noscript>
+</section>
+<nav class="card rc-bottom" aria-label="第3編の終わり">
+<a href="#top">大項目の選択へ戻る</a>
+<a href="#part1">第1編：セットアップ</a>
+<a href="#part2">第2編：DOTSチーム運用</a>
+<a href="#part3">第3編の入口</a>
+</nav>
+</article>
+</main>
+<footer>GitHub × Codex × Dots｜セットアップ・チーム運用・Research Compassの企画 · 最終確認と承認は人が行う</footer>
 <script>
 
 (function(){
@@ -2212,4 +2621,29 @@ update()}
 );
 update()}
 )();
-</script></body></html>
+</script>
+<script>
+(function(){
+ var list=Array.from(document.querySelectorAll('input[data-rc-step]'));
+ var key='research-compass-reading-v1',bar=document.getElementById('rc-progress');
+ var out=document.getElementById('rc-status');
+ try{
+  var old=JSON.parse(localStorage.getItem(key)||'[]');
+  if(Array.isArray(old)){
+   list.forEach(function(el){el.checked=old.indexOf(el.dataset.rcStep)!==-1;});
+  }
+ }catch(e){}
+ function paint(){
+  var ids=list.filter(function(el){return el.checked;}).map(function(el){return el.dataset.rcStep;});
+  bar.value=ids.length;out.textContent=ids.length+' / 4 読了';
+  try{localStorage.setItem(key,JSON.stringify(ids));}catch(e){}
+ }
+ list.forEach(function(el){el.addEventListener('change',paint);});
+ document.getElementById('rc-reset').addEventListener('click',function(){
+  if(!window.confirm('第3編の読了メモだけを解除しますか？'))return;
+  list.forEach(function(el){el.checked=false;});paint();
+ });
+ paint();
+})();
+</script>
+</body></html>
