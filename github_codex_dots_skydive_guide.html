@@ -514,7 +514,142 @@ min-height:0}
 .teamflow>div,.ticket>div{
 break-inside:avoid}
 }
-</style></head><body>
+</style>
+<style id="atlas-style">
+/* The nine diagrams are part of this file; no scripts, web fonts or external assets. */
+.atlas{
+ --at-ink:#163344; --at-accent:#087564; --at-pale:#e4f4ed;
+ --at-line:#87b4a7; --at-blue:#1c5f87; --at-amber:#85510e;
+ color:var(--at-ink); background:#f6faf7; border:1px solid #aecac0;
+ border-top:4px solid var(--at-accent); border-radius:14px;
+ margin:1.25rem 0; padding:clamp(.8rem,2.2vw,1.45rem);
+ font-size:1rem; line-height:1.5; min-width:0; break-inside:avoid;
+}
+.atlas.at-b{
+ --at-accent:#285d86; --at-pale:#e5eff7; --at-line:#9bb8cb;
+ background:#f5f8fb; border-color:#bdcdd9; border-top-color:var(--at-accent);
+}
+.atlas *, .atlas *::before, .atlas *::after{box-sizing:border-box}
+.at-cap{margin:0 0 1rem;display:grid;gap:.18rem}
+.at-kicker{font:700 .76rem/1.5 system-ui,sans-serif;letter-spacing:.08em;color:var(--at-accent)}
+.at-title{font-size:clamp(1.12rem,2.5vw,1.55rem);line-height:1.35;color:var(--at-ink)}
+.at-note{margin:.9rem 0 0;padding:.65rem .85rem;border-left:3px solid var(--at-accent);
+ background:white;border-radius:0 6px 6px 0;font-size:.94rem}
+.at-note strong{color:var(--at-accent)}
+.at-icon{display:inline-flex;align-items:center;justify-content:center;
+ width:2.15rem;height:2.15rem;flex:none;border-radius:9px;background:var(--at-pale);color:var(--at-accent)}
+.at-icon svg{width:1.5rem;height:1.5rem;display:block;fill:none;stroke:currentColor;
+ stroke-linecap:round;stroke-linejoin:round;stroke-width:1.75}
+.at-node{min-width:0;border:1px solid var(--at-line);border-radius:10px;background:white;padding:.75rem;
+ display:flex;flex-direction:column;align-items:flex-start;gap:.28rem;position:relative}
+.at-key{font-size:.79rem;color:var(--at-accent);font-weight:750}
+.at-node strong,.at-cell strong{display:block;font-size:1.02rem;line-height:1.38}
+.at-node small,.at-cell small{display:block;font-size:.9rem;line-height:1.55;color:#365363}
+.at-axis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.3rem}
+.at-axis>.at-node:not(:last-child)::after{
+ content:"";position:absolute;right:-.93rem;top:48%;width:.48rem;height:.48rem;
+ border:solid var(--at-accent);border-width:2px 2px 0 0;transform:rotate(45deg)}
+.at-split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem}
+.at-queue{display:grid;gap:0}
+.at-cell{display:grid;gap:.25rem;padding:.6rem .75rem;align-content:center;min-width:0;
+ border:1px solid var(--at-line);border-radius:9px;background:white}
+.at-cell.human,.at-node.human{--at-accent:#865018;--at-pale:#fcebcf;border-color:#c6a675;background:#fffcf5}
+.at-cell.muted,.at-node.muted{--at-accent:#485b65;--at-pale:#edf0f2;border-style:dashed;
+ color:#4c6169;background:#f4f5f6;border-color:#a9b3b8}
+.at-cell.good{border-color:#77a892;background:#f2fbf5}
+.at-cell.hold{border-color:#c89572;background:#fff7ef}
+.at-cell.draft{border-style:dashed}
+.at-mark{font-size:.78rem;letter-spacing:.045em;font-weight:800;color:var(--at-accent)}
+.at-lane{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem;position:relative}
+.at-lane .at-label{text-align:center;border-radius:8px;padding:.4rem;background:#dcefe5;font-weight:750}
+.at-lane .at-label:nth-child(2){background:#faedd8;color:#6d4516}
+.at-lane .at-cell{margin-bottom:.2rem}
+.at-lane .at-left{grid-column:1}
+.at-lane .at-right{grid-column:2}
+.at-lane .at-cell:first-of-type{grid-row:2}
+.at-stage{font-size:.78rem;color:#3f5e70;font-weight:750}
+.at-hop{display:flex;align-items:center;gap:.4rem;justify-content:center;color:var(--at-accent);
+ font-size:.82rem;font-weight:750;padding:.22rem .4rem;text-align:center}
+.at-hop::before{content:"↓";font-size:1.22rem;font-weight:900;line-height:1.2}
+.at-org{padding:.7rem;background:white;border:2px dashed #9aafb7;border-radius:12px}
+.at-orgtitle{font-weight:800;font-size:.93rem;margin:0 0 .45rem}
+.at-org .at-node{flex-direction:row;align-items:center}
+.at-org .at-node>div{min-width:0}
+.at-band{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;
+ background:var(--at-pale);border-radius:8px;padding:.6rem .8rem;font-weight:750}
+.at-parallel{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:1rem;
+ padding:1rem .15rem .15rem}
+.at-parallel::before{content:"";position:absolute;left:25%;right:25%;top:.12rem;height:.8rem;
+ border:solid var(--at-line);border-width:2px 2px 0;border-radius:6px 6px 0 0}
+.at-gate{align-items:flex-start;font-size:.94rem}
+.at-gate .at-diamond{display:inline-grid;place-items:center;flex:none;width:1.1rem;height:1.1rem;
+ border:2px solid var(--at-accent);transform:rotate(45deg);margin:.25rem}
+.at-branch{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem}
+.at-commit{display:grid;grid-template-columns:5.1rem minmax(0,1fr);border-radius:9px;margin:0}
+.at-commit>.at-cell{margin:.15rem 0}
+.at-rail{align-self:stretch;position:relative;color:var(--at-accent);min-height:3.8rem}
+.at-rail svg{position:absolute;width:100%;height:100%;inset:0;overflow:visible}
+.at-track{fill:none;stroke:#6a8795;stroke-width:2.4;vector-effect:non-scaling-stroke}
+.at-sub{fill:none;stroke:#087564;stroke-width:3.2;vector-effect:non-scaling-stroke}
+.at-prop{fill:none;stroke:#7a622a;stroke-width:2.5;stroke-dasharray:4 3;vector-effect:non-scaling-stroke}
+.at-dot{position:absolute;width:.88rem;height:.88rem;top:50%;transform:translate(-50%,-50%);
+ border-radius:50%;border:3px solid #58788b;background:white}
+.at-dot.trunk{left:23%}
+.at-dot.work{left:73%;border-color:#087564}
+.at-decision{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.65rem}
+.at-stop{min-width:0;border-top:3px solid #9a702d}
+.at-stop b{display:block}
+.at-rail-titles{display:flex;gap:1rem;align-items:center;font-size:.82rem;font-weight:750;margin:.2rem 0}
+.at-rail-titles span::before{content:"";display:inline-block;vertical-align:middle;
+ width:1rem;border-top:3px solid #6a8795;margin-right:.3rem}
+.at-rail-titles span:last-child::before{border-color:#087564}
+.at-contents{margin-top:.8rem;padding:.55rem .8rem;border:1px solid #bfced1;border-radius:9px}
+.at-contents summary{min-height:44px;align-content:center;cursor:pointer;font-weight:750;color:#155766}
+.at-choices{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
+.at-choices>div{min-width:0}
+.at-choices a{display:block;padding:.28rem 0;min-height:44px;align-content:center}
+.at-choices b{display:block}
+.at-queue>.at-cell+.at-cell,.at-gate+.at-branch,.at-gate+.at-decision,.at-gate+.at-queue{margin-top:.4rem}
+.at-bend{align-self:center;color:#527887;display:flex;gap:.5rem;align-items:center;
+ justify-content:center;font-size:.8rem;font-weight:700}
+.at-bend svg{width:1.6rem;height:1.5rem;fill:none;stroke:currentColor;
+ stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.at-pass{grid-row:2;grid-column:2}
+.at-return{grid-row:4;grid-column:1}
+@media(max-width:710px){
+ .at-axis{grid-template-columns:1fr;gap:1.1rem}
+ .at-axis>.at-node{display:grid;grid-template-columns:2.4rem minmax(0,1fr);
+  column-gap:.55rem;row-gap:.06rem;align-content:center}
+ .at-axis .at-icon{grid-column:1;grid-row:1 / 4;align-self:center}
+ .at-axis .at-node>strong,.at-axis .at-node>.at-key,.at-axis .at-node>small{grid-column:2}
+ .at-axis>.at-node:not(:last-child)::after{
+  right:auto;left:50%;top:auto;bottom:-.7rem;transform:rotate(135deg)}
+ .at-decision{grid-template-columns:1fr}
+ .at-branch,.at-split,.at-choices{grid-template-columns:1fr}
+}
+@media(max-width:520px){
+ .at-parallel{grid-template-columns:1fr;gap:.55rem;margin:.3rem .1rem .3rem .45rem;
+  border-left:2px solid var(--at-line);padding:.2rem 0 .2rem .7rem}
+ .at-parallel::before{content:none}
+ .at-parallel>.at-cell{position:relative}
+ .at-parallel>.at-cell::before{content:"";position:absolute;left:-.83rem;top:50%;
+  width:.8rem;border-top:2px solid var(--at-line)}
+}
+@media(max-width:480px){
+ .at-lane{grid-template-columns:1fr;gap:.35rem}
+ .at-lane .at-label,.at-lane .at-bend{display:none}
+ .at-lane .at-cell{grid-column:1;grid-row:auto !important;margin:0}
+ .at-org .at-node{padding:.55rem}
+ .at-parallel{gap:.4rem}
+ .at-node{padding:.6rem}
+ .at-commit{grid-template-columns:3.7rem minmax(0,1fr)}
+}
+@media print{
+ .atlas{break-inside:avoid;box-shadow:none}
+ .at-contents{display:none}
+}
+</style>
+</head><body>
 <header id="top"><div class="label">ChatGPT Plusの方へ · 2026年12月29日公式資料確認</div><h1>GitHub × Codex × Dots<br><span>AI開発のはじめ方</span></h1><!--
 --><p>セットアップと開発チームの構築を、どちらも初心者向けに説明します。最初から読み進める必要はありません。知りたいテ<!--
 -->ーマを選んでください。</p></header>
@@ -523,7 +658,26 @@ break-inside:avoid}
 -->権限の付与、最初のPR試験。未登録・未接続の人向け。</span></a><a class="chapterlink" href="#part2"><small>第2編 · 開発運用</small><b>DOTSサブ<!--
 -->エージェント開発チームを作る</b><span>指示役・実行役・独立レビュー役の仕組みを構築し、1件の試行から定期実行へ。接続済み<!--
 -->の人はここから。</span></a></div><p class="mini">2つの大項目は独立しています。章ごとのチェックは別に保存されます。途中から学ぶ<!--
--->こともできます。</p></section><article aria-labelledby="part1-title"><section class="card chaptertitle" id="part1"><div class="eyebrow">第1編 · SKYDIVE SETUP<!--
+-->こともできます。</p>
+<details class="at-contents">
+<summary>図解から選ぶ（全9図）</summary>
+<div class="at-choices">
+<div><b>第1編：セットアップの4図</b>
+<a href="#atlas-a1">A1　最初の4動作</a>
+<a href="#atlas-a2">A2　本人とAIの交代</a>
+<a href="#atlas-a3">A3　クラウドと手元の分岐</a>
+<a href="#atlas-a4">A4　リポジトリの許可範囲</a>
+</div>
+<div><b>第2編：チーム運用の5図</b>
+<a href="#atlas-b1">B1　チームの分担</a>
+<a href="#atlas-b2">B2　作業ブランチとPR</a>
+<a href="#atlas-b3">B3　独立レビューの出口</a>
+<a href="#atlas-b4">B4　定時に進める条件</a>
+<a href="#atlas-b5">B5　3か所の停止</a>
+</div>
+</div>
+</details>
+</section><article aria-labelledby="part1-title"><section class="card chaptertitle" id="part1"><div class="eyebrow">第1編 · SKYDIVE SETUP<!--
 --></div><h2 id="part1-title">Skydiveで始める GitHub × Codex × Dots</h2><p>PCを操作するAI「Skydive」を初めて使い、面倒な設定を手伝ってもらう導<!--
 -->入ガイド。まずは練習用リポジトリ1つを作り、コードを編集して確認できる状態まで進めます。</p><p class="mini"><a href="#top">大項<!--
 -->目の選択へ戻る</a> · <a href="#part2">第2編を開く</a></p></section>
@@ -536,6 +690,94 @@ break-inside:avoid}
 --><a href="#manual">表示されない・時間切れの場合</a></p></section>
 <section class="card" id="start"><h2>まず7ステップで進めましょう</h2><p>Skydiveを開けたら、Step 2の指示をコピーして貼るだけで作業全体を案<!--
 -->内してもらえます。その後は要所で本人が操作・確認します。</p>
+
+<figure id="atlas-a1" class="atlas at-a">
+<figcaption class="at-cap">
+<span class="at-kicker">
+図解 A1　/　第1編　セットアップ
+</span>
+<strong class="at-title">
+最初の動作から、最初の編集テストまで
+</strong>
+</figcaption>
+<div class="at-axis">
+<div class="at-node">
+<span class="at-icon" aria-hidden="true">
+<svg viewBox="0 0 24 24" focusable="false">
+<rect x="3" y="4" width="18" height="13" rx="2"/>
+<path d="M8 21h8m-4-4v4M7 9l2 2 4-4"/>
+</svg>
+</span>
+<span class="at-key">
+01　案内役を開く
+</span>
+<strong>
+Skydiveを起動
+</strong>
+<small>
+起動したら一括指示を貼る。使えない場合は通常の手順へ。
+</small>
+</div>
+<div class="at-node">
+<span class="at-icon" aria-hidden="true">
+<svg viewBox="0 0 24 24" focusable="false">
+<path d="M3 6h6l2 3h10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/>
+<path d="M13 14h4m-3-2 2 2-2 2"/>
+</svg>
+</span>
+<span class="at-key">
+02　練習場所を作る
+</span>
+<strong>
+GitHubに登録
+</strong>
+<small>
+自分のアカウントに、README付きの非公開リポジトリを1つ。
+</small>
+</div>
+<div class="at-node">
+<span class="at-icon" aria-hidden="true">
+<svg viewBox="0 0 24 24" focusable="false">
+<path d="M9 3v5m6-5v5M7 8h10v2a5 5 0 0 1-10 0ZM12 15v4a2 2 0 0 1-2 2H7"/>
+</svg>
+</span>
+<span class="at-key">
+03　別々につなぐ
+</span>
+<strong>
+CodexとDots
+</strong>
+<small>
+それぞれで接続先を確認。練習用だけを選ぶ。
+</small>
+</div>
+<div class="at-node">
+<span class="at-icon" aria-hidden="true">
+<svg viewBox="0 0 24 24" focusable="false">
+<circle cx="6" cy="5" r="2"/>
+<circle cx="6" cy="19" r="2"/>
+<circle cx="18" cy="19" r="2"/>
+<path d="M6 7v10m12 0V9a4 4 0 0 0-4-4h-3m3-3-3 3 3 3"/>
+</svg>
+</span>
+<span class="at-key">
+04　別々に試す
+</span>
+<strong>
+読み取り→書き込み
+</strong>
+<small>
+まずREADMEを読む。書き込み対応のツールだけ、差分を承認して作業ブランチでPRを試す。
+</small>
+</div>
+</div>
+<p class="at-note">
+<strong>
+ゴールは「つながった」ではなく、
+</strong>
+どちらのツールが、どこまでできたかを自分で確かめることです。
+</p>
+</figure>
 <div class="nav"><a href="#s1"><small>STEP 01</small>Skydive起動</a><a href="#s2"><small>STEP 02</small>一括指示</a><a href="#s3"><small>STEP 03</small>GitHub登録</a><!--
 --><a href="#s4"><small>STEP 04</small>非公開repo</a><a href="#s5"><small>STEP 05</small>Codex権限</a><a href="#s6"><small>STEP 06</small>Dots権限</a><a href="#s7"><!--
 --><small>STEP 07</small>編集テスト</a></div>
@@ -577,6 +819,85 @@ break-inside:avoid}
 -->）。</label></div></section>
 <section class="step" id="s2"><div class="head"><div class="n">2</div><div><div class="eyebrow">PROMPT · 一括依頼</div><h2>以下をコピーしてSkydiveに任せる</h2><!--
 --><p class="desc">手順ごとに本人判断をはさむ「一括セットアップ」の指示です。</p></div></div>
+<figure id="atlas-a2" class="atlas at-a">
+<figcaption class="at-cap">
+<span class="at-kicker">
+図解 A2　/　第1編　セットアップ
+</span>
+<strong class="at-title">
+秘密を入力する前に、案内役から本人へ交代
+</strong>
+</figcaption>
+<div class="at-lane">
+<div class="at-label">
+Skydive（案内）
+</div>
+<div class="at-label">
+あなた（本人操作）
+</div>
+<div class="at-cell at-left" style="grid-row:2">
+<span class="at-mark">
+01　Skydive
+</span>
+<strong>
+入力直前まで案内
+</strong>
+<small>
+認証・確認コード・許可画面の前で、本人に操作を返す。
+</small>
+</div>
+<div class="at-bend at-pass" aria-hidden="true">
+<span>本人へ引き継ぎ</span><svg aria-hidden="true" focusable="false" viewBox="0 0 28 26">
+<path d="M2 4 H17 Q23 4 23 10 V21 M18 16 L23 21 L27 16"/>
+</svg>
+</div>
+<div class="at-cell human at-right" style="grid-row:3">
+<span class="at-mark">
+02　本人が引き継ぐ
+</span>
+<strong>
+操作と画面共有を停止
+</strong>
+<small>
+共有が終了したことを確認してから、本人だけで入力する。
+</small>
+</div>
+<div class="at-cell human at-right" style="grid-row:4">
+<span class="at-mark">
+03　本人だけで判断
+</span>
+<strong>
+内容を読んで許可
+</strong>
+<small>
+対象の所有者・リポジトリ・権限を確認。不明なら許可しない。
+</small>
+</div>
+<div class="at-bend at-return" aria-hidden="true">
+<svg aria-hidden="true" focusable="false" viewBox="0 0 28 26">
+<path d="M26 4 H11 Q5 4 5 10 V21 M1 16 L5 21 L10 16"/>
+</svg><span>秘密画面を閉じて戻す</span>
+</div>
+<div class="at-cell at-left" style="grid-row:5">
+<span class="at-mark">
+04　本人からSkydiveへ
+</span>
+<strong>
+秘密画面を閉じて再開
+</strong>
+<small>
+完了したステップと練習用リポジトリ名だけを伝える。
+</small>
+</div>
+</div>
+<p class="at-note">
+<strong>
+バトンを戻すのは、秘密画面を閉じてから。
+</strong>
+パスワード、確認コード、復旧コードは、チャットにも貼りません。
+</p>
+</figure>
+
 <p>入力欄にそのまま貼り付けて実行。途中の本人操作で停止した場合は、秘密画面を閉じてからSkydiveを開き直し、完了したStep番号<!--
 -->・実際のrepo名を入力して再開するか、次のStepの個別指示を送ります。新しいセッションに以前の文脈が残るとは限りません。<!--
 --></p>
@@ -660,6 +981,77 @@ rel="noopener noreferrer">Desktopで登録する方法</a></p></details>
 
 <section class="step" id="s5"><div class="head"><div class="n">5</div><div><div class="eyebrow">CODEX · 開発</div><h2>Codexへ編集用アクセスを付与する</h2><!--
 --><p class="desc">まずはインストール不要のクラウド方式を推奨。PC上のCodexを使う方は下の分岐へ。</p></div></div>
+<figure id="atlas-a3" class="atlas at-a">
+<figcaption class="at-cap">
+<span class="at-kicker">
+図解 A3　/　第1編　セットアップ
+</span>
+<strong class="at-title">
+Codexで編集する場所は、クラウドか手元のPCか
+</strong>
+</figcaption>
+<div class="at-queue">
+<div class="at-band at-gate">
+<span class="at-diamond" aria-hidden="true"></span>
+使う環境を一方選ぶ
+</div>
+<div class="at-branch">
+<div class="at-cell">
+<span class="at-icon" aria-hidden="true">
+<svg viewBox="0 0 24 24" focusable="false">
+<path d="M6.5 18h11a4.5 4.5 0 0 0 .1-9 6.2 6.2 0 0 0-11.9-.7A4.9 4.9 0 0 0 6.5 18Z"/>
+</svg>
+</span>
+<span class="at-mark">
+経路 A　／　クラウド
+</span>
+<strong>
+Codex Cloudの作業環境
+</strong>
+<small>
+練習用リポジトリを選んで環境を作る。クラウドの作業ブランチに差分を用意。
+</small>
+</div>
+<div class="at-cell">
+<span class="at-icon" aria-hidden="true">
+<svg viewBox="0 0 24 24" focusable="false">
+<rect x="4" y="4" width="16" height="12" rx="2"/>
+<path d="m2 20 2-4h16l2 4Z"/>
+</svg>
+</span>
+<span class="at-mark">
+経路 B　／　ローカル
+</span>
+<strong>
+自分のPCの作業フォルダ
+</strong>
+<small>
+正しいリポジトリを開いて変更する。この時点ではGitHubにアップロードされない。
+</small>
+</div>
+</div>
+<div class="at-hop">
+GitHubに変更を送る前に合流
+</div>
+<div class="at-band">
+<span class="at-icon" aria-hidden="true">
+<svg viewBox="0 0 24 24" focusable="false">
+<path d="M5 11v2l4 7h6l5-6V8a1.3 1.3 0 0 0-2.6 0v4-6a1.3 1.3 0 0 0-2.6 0v6-8a1.3 1.3 0 0 0-2.6 0v8-6a1.3 1.3 0 0 0-2.6 0v8l-2-3a1.5 1.5 0 0 0-2.6 0Z"/>
+</svg>
+</span>
+<span>
+対象・差分を本人が確認 → 許可した作業ブランチだけに反映 → PRで確認
+</span>
+</div>
+</div>
+<p class="at-note">
+<strong>
+PRは取り込みの提案です。
+</strong>
+手元のファイルが変わること、GitHubに書けること、mainに取り込むことは別です。
+</p>
+</figure>
+
 <ol><li>ChatGPTのCodexで新しいタスクを開き、Work in → Cloud → Select environment → Create environment。または Settings → Codex Cloud → Environments <!--
 -->→ Create environment。画面はアプリバージョン等で違う場合があります。</li><li>GitHub接続画面が出たら、<b>正しいOwnerに、Only select re<!--
 -->positories</b> を選択し、練習用repoだけを追加する。権限一覧にコード内容（Contents）やPRへの書き込みが出る場合は必要性を確認。<!--
@@ -688,6 +1080,107 @@ rel="noopener noreferrer">Desktopで登録する方法</a></p></details>
 --></div></section>
 <section class="step" id="s6"><div class="head"><div class="n">6</div><div><div class="eyebrow">DOTS · アシスタント</div><h2>DotsからGitHubコード編集を依頼で<!--
 -->きる状態にする</h2><p class="desc">直接編集対応か、Codex経由で編集するかを確認する。</p></div></div>
+<figure id="atlas-a4" class="atlas at-a">
+<figcaption class="at-cap">
+<span class="at-kicker">
+図解 A4　/　第1編　セットアップ
+</span>
+<strong class="at-title">
+GitHubの許可範囲を、リポジトリ1つに絞る
+</strong>
+</figcaption>
+<div class="at-queue">
+<div class="at-band">
+<span class="at-icon" aria-hidden="true">
+<svg viewBox="0 0 24 24" focusable="false">
+<path d="M9 3v5m6-5v5M7 8h10v2a5 5 0 0 1-10 0ZM12 15v4a2 2 0 0 1-2 2H7"/>
+</svg>
+</span>
+<span>
+接続するツールごとに、選ばれたGitHubの所有者を確認
+</span>
+</div>
+<div class="at-hop">
+Only select repositories（選んだリポジトリだけ）
+</div>
+<div class="at-org">
+<div class="at-orgtitle">
+自分のGitHubアカウント内
+</div>
+<div class="at-split">
+<div class="at-cell good">
+<span class="at-icon" aria-hidden="true">
+<svg viewBox="0 0 24 24" focusable="false">
+<rect x="3" y="4" width="18" height="16" rx="2"/>
+<path d="m6 8 1 1 2-2m2 1h6m-6 7h6"/>
+<rect x="6" y="14" width="2" height="2"/>
+</svg>
+</span>
+<span class="at-mark">
+✓　接続対象
+</span>
+<strong>
+練習用リポジトリ
+</strong>
+<small>
+この1つだけ選ぶ。まずREADMEを読めるか試す。
+</small>
+</div>
+<div class="at-cell muted">
+<span class="at-icon" aria-hidden="true">
+<svg viewBox="0 0 24 24" focusable="false">
+<circle cx="12" cy="12" r="8.5"/>
+<path d="m6 18 12-12"/>
+</svg>
+</span>
+<span class="at-mark">
+×　対象外
+</span>
+<strong>
+仕事用・他のリポジトリ
+</strong>
+<small>
+選択しない。読めないからといって、全リポジトリに広げない。
+</small>
+</div>
+</div>
+</div>
+<div class="at-hop">
+選んだリポジトリで、実際にできる操作を区別
+</div>
+<div class="at-split">
+<div class="at-cell good">
+<span class="at-mark">
+書き込み機能と権限がある
+</span>
+<strong>
+差分を提案 → 承認 → PR
+</strong>
+<small>
+作業ブランチで検証。mainへの反映は別の判断。
+</small>
+</div>
+<div class="at-cell muted">
+<span class="at-mark">
+読み取りだけ・機能がない
+</span>
+<strong>
+結果を記録して別の経路へ
+</strong>
+<small>
+Dotsは指示・確認役に。編集できるCodexで差分を提案する。
+</small>
+</div>
+</div>
+</div>
+<p class="at-note">
+<strong>
+接続先の選択だけでは、書き込みの証明になりません。
+</strong>
+本人の権限と、各ツールが対応する操作の両方が必要です。
+</p>
+</figure>
+
 <ol><li>ChatGPTの自分のDotを開く。まだない場合はDotsがアカウントに表示されるか確認し、案内に沿って作成。<!--
 --><a href="https://learn.chatgpt.com/docs/dots/getting-started" target="_blank" rel="noopener noreferrer">Dotの開始方法</a></li><li>ChatGPT WebのSettings → Plugins、<!--
 -->またはDotプロフィール → Customize → Plugins等でGitHubを検索。Install plugin / Connectが表示されたら接続を案内してもらう。</li><li>GitHub<!--
@@ -853,6 +1346,103 @@ rel="noopener noreferrer">保護ルールの公式説明</a></p></details>
 
 <section class="step" id="d3"><div class="head"><div class="n">3</div><div><div class="eyebrow">ROLES · チーム編成</div><h2>役割を分け、権限と責任を決める<!--
 --></h2><p class="desc">最初は小さく。指示役1・実行役1・独立レビュアー1から始めます。</p></div></div>
+<figure id="atlas-b1" class="atlas at-b">
+<figcaption class="at-cap">
+<span class="at-kicker">
+図解 B1　/　第2編　チーム運用
+</span>
+<strong class="at-title">
+誰が指示し、誰が作り、誰が確かめるか
+</strong>
+</figcaption>
+<div class="at-queue">
+<div class="at-band">
+<span class="at-icon" aria-hidden="true">
+<svg viewBox="0 0 24 24" focusable="false">
+<circle cx="12" cy="7" r="3.25"/>
+<path d="M5 20v-2a7 7 0 0 1 14 0v2Z"/>
+</svg>
+</span>
+<span>
+本人が範囲を指定 → Dotが起動・記録
+</span>
+</div>
+<div class="at-hop">
+目的と禁止操作を渡す
+</div>
+<div class="at-band">
+<span class="at-icon" aria-hidden="true">
+<svg viewBox="0 0 24 24" focusable="false">
+<circle cx="5" cy="5" r="2"/>
+<circle cx="5" cy="19" r="2"/>
+<circle cx="19" cy="6" r="2"/>
+<path d="M5 7v10m0-4h5a9 9 0 0 0 8-5"/>
+</svg>
+</span>
+<span>
+指示役：タスクID・担当・対象ファイル・合格条件を決める
+</span>
+</div>
+<div class="at-parallel">
+<div class="at-cell">
+<span class="at-mark">
+実行役 A　／　基本
+</span>
+<strong>
+実装とテスト
+</strong>
+<small>
+このIDは1人で担当。指定の作業ブランチで結果を残す。
+</small>
+</div>
+<div class="at-cell muted">
+<span class="at-mark">
+実行役 B　／　任意
+</span>
+<strong>
+別件だけを並行
+</strong>
+<small>
+追加の許可があり、ブランチと変更範囲が重ならない場合だけ。
+</small>
+</div>
+</div>
+<div class="at-hop">
+差分・コミット・テスト結果を渡す
+</div>
+<div class="at-band">
+<span class="at-icon" aria-hidden="true">
+<svg viewBox="0 0 24 24" focusable="false">
+<path d="M2 12s3.8-7 10-7 10 7 10 7-3.8 7-10 7S2 12 2 12Z"/>
+<circle cx="12" cy="12" r="3"/>
+</svg>
+</span>
+<span>
+別のレビュー役：作成者とは独立に、同じ変更を検査
+</span>
+</div>
+<div class="at-hop">
+指摘は指示役から実行役へ戻す／合格は本人へ
+</div>
+<div class="at-band">
+<span class="at-icon" aria-hidden="true">
+<svg viewBox="0 0 24 24" focusable="false">
+<path d="M5 11v2l4 7h6l5-6V8a1.3 1.3 0 0 0-2.6 0v4-6a1.3 1.3 0 0 0-2.6 0v6-8a1.3 1.3 0 0 0-2.6 0v8-6a1.3 1.3 0 0 0-2.6 0v8l-2-3a1.5 1.5 0 0 0-2.6 0Z"/>
+</svg>
+</span>
+<span>
+本人：取り込むか、保留するかを決める
+</span>
+</div>
+</div>
+<p class="at-note">
+<strong>
+はじめは実行役1人で十分です。
+</strong>
+役名を書いただけでは起動したことになりません。Dot内で起動できたか、別タスクが必要かを先に確認します。
+</p>
+</figure>
+
 <div class="rolelist">
 <div class="roleitem"><span class="roleicon">統</span><div><b>Dot（統括）</b><p>本人の指示を受け、チームを起動・記録。最終報告・承認待ち・停<!--
 -->止の管理をする。個別の実装を勝手に広げない。</p></div></div>
@@ -887,6 +1477,132 @@ Dotは統括。指示役1名、実行役1名、別の独立レビュー役1名�
 
 <section class="step" id="d4"><div class="head"><div class="n">4</div><div><div class="eyebrow">PILOT · 最初の1件</div><h2>1回だけ小さなコーディングを実行<!--
 -->してみる</h2><p class="desc">最初から30分ごとに自動実施せず、手動で1件のみ。本番とは切り離す。</p></div></div>
+<figure id="atlas-b2" class="atlas at-b">
+<figcaption class="at-cap">
+<span class="at-kicker">
+図解 B2　/　第2編　チーム運用
+</span>
+<strong class="at-title">
+mainはそのまま。練習用の枝で1件だけ試す
+</strong>
+</figcaption>
+<div class="at-queue">
+<div class="at-rail-titles">
+<span>
+main（本体）
+</span>
+<span>
+作業ブランチ
+</span>
+</div>
+<div class="at-commit">
+<div class="at-rail">
+<svg aria-hidden="true" focusable="false" viewBox="0 0 100 100" preserveAspectRatio="none">
+<path class="at-track" d="M23 50 V100"/>
+</svg>
+<i aria-hidden="true" class="at-dot trunk"></i>
+</div>
+<div class="at-cell">
+<span class="at-mark">
+01　基準を固定
+</span>
+<strong>
+mainの現在位置を記録
+</strong>
+<small>
+基準SHAは、どの版から作業を始めたかを示す目印。
+</small>
+</div>
+</div>
+<div class="at-commit">
+<div class="at-rail">
+<svg aria-hidden="true" focusable="false" viewBox="0 0 100 100" preserveAspectRatio="none">
+<path class="at-track" d="M23 0 V100"/>
+<path class="at-sub" d="M23 0 C23 40 73 20 73 55 V100"/>
+</svg>
+<i aria-hidden="true" class="at-dot work"></i>
+</div>
+<div class="at-cell">
+<span class="at-mark">
+02　本人が計画を承認 → 枝分かれ
+</span>
+<strong>
+work/demo-001-greet を作る
+</strong>
+<small>
+デモ用の専用ブランチ。許可前には作成しない。
+</small>
+</div>
+</div>
+<div class="at-commit">
+<div class="at-rail">
+<svg aria-hidden="true" focusable="false" viewBox="0 0 100 100" preserveAspectRatio="none">
+<path class="at-track" d="M23 0 V100"/>
+<path class="at-sub" d="M73 0 V100"/>
+</svg>
+<i aria-hidden="true" class="at-dot work"></i>
+</div>
+<div class="at-cell">
+<span class="at-mark">
+03　作業側だけが進む
+</span>
+<strong>
+2ファイルを作り、テスト
+</strong>
+<small>
+実行役が変更・結果を作業側に記録。レビュー役は対象のSHAを照合する。
+</small>
+</div>
+</div>
+<div class="at-commit">
+<div class="at-rail">
+<svg aria-hidden="true" focusable="false" viewBox="0 0 100 100" preserveAspectRatio="none">
+<path class="at-track" d="M23 0 V100"/>
+<path class="at-sub" d="M73 0 V100"/>
+</svg>
+<i aria-hidden="true" class="at-dot work"></i>
+</div>
+<div class="at-cell">
+<span class="at-mark">
+04　独立検査に合格 → 提案
+</span>
+<strong>
+取り込み先mainのDraft PR
+</strong>
+<small>
+PRの差分は main ← 作業ブランチ。作成が未承認・非対応ならPR案で止める。
+</small>
+</div>
+</div>
+<div class="at-commit">
+<div class="at-rail">
+<svg aria-hidden="true" focusable="false" viewBox="0 0 100 100" preserveAspectRatio="none">
+<path class="at-track" d="M23 0 V55"/>
+<path class="at-sub" d="M73 0 V55"/>
+</svg>
+<i aria-hidden="true" class="at-dot trunk"></i>
+</div>
+<div class="at-cell">
+<span class="at-mark">
+05　ここでは合流しない
+</span>
+<strong>
+mainは元のまま
+</strong>
+<small>
+練習は報告で終了。後日、対象と結果を本人が確認し、別途承認した場合だけ取り込む。
+</small>
+</div>
+</div>
+</div>
+<p class="at-note">
+<strong>
+ブランチは作業する枝、PRは枝の差分を見せる提案です。
+</strong>
+矢印「main ← 作業ブランチ」はPRの向きであり、マージが済んだ印ではありません。
+</p>
+</figure>
+
 <p>例題：簡単なPython関数を練習repoに追加します。既に同名ファイルがある場合は上書きせず指示役が報告し、別タスクにするか本<!--
 -->人が決めます。Pythonがなければ勝手にインストール・代替言語へ変更せず、不足を報告。</p>
 <div class="ticket"><div><b>タスクID</b><span>DEMO-001</span></div><div><b>変更範囲</b><span>greet.py / test_greet.py の新規2ファイルのみ</span></div><div><b><!--
@@ -922,6 +1638,78 @@ mainの直接変更・merge・公開・デプロイ・新規の定期実行は�
 
 <section class="step" id="d5"><div class="head"><div class="n">5</div><div><div class="eyebrow">QUALITY · 独立検査</div><h2>指摘を実装担当へ返し、修正後に<!--
 -->再検査</h2><p class="desc">作った担当に自分で「合格」と言わせない。別の担当が変更を検証。</p></div></div>
+<figure id="atlas-b3" class="atlas at-b">
+<figcaption class="at-cap">
+<span class="at-kicker">
+図解 B3　/　第2編　チーム運用
+</span>
+<strong class="at-title">
+レビューの出口は「合格・差し戻し・未検証」の3つ
+</strong>
+</figcaption>
+<div class="at-queue">
+<div class="at-band">
+<span class="at-icon" aria-hidden="true">
+<svg viewBox="0 0 24 24" focusable="false">
+<path d="M2 12s3.8-7 10-7 10 7 10 7-3.8 7-10 7S2 12 2 12Z"/>
+<circle cx="12" cy="12" r="3"/>
+</svg>
+</span>
+<span>
+別のレビュー役が、対象コミット（SHA）とテスト結果を確認
+</span>
+</div>
+<div class="at-hop">
+同じ版・指定範囲・4つの期待値・実行ログを照合
+</div>
+<div class="at-band at-gate">
+<span class="at-diamond" aria-hidden="true"></span>
+どの証拠までそろった？
+</div>
+<div class="at-decision">
+<div class="at-cell good">
+<span class="at-mark">
+✓　合格
+</span>
+<strong>
+本人の判断へ
+</strong>
+<small>
+許可内ならDraft PRまたはPR案。本人の別承認まではmainを変えない。
+</small>
+</div>
+<div class="at-cell hold">
+<span class="at-mark">
+↩　差し戻し
+</span>
+<strong>
+実行役へ戻す
+</strong>
+<small>
+失敗した条件と期待値を具体的に渡す。修正後の新しいSHAを再検査。
+</small>
+</div>
+<div class="at-cell muted">
+<span class="at-mark">
+Ⅱ　未検証
+</span>
+<strong>
+保留して記録
+</strong>
+<small>
+環境不足で実行できない場合は合格にしない。何を試せなかったかを書く。
+</small>
+</div>
+</div>
+</div>
+<p class="at-note">
+<strong>
+前の版の合格は、新しい版の合格ではありません。
+</strong>
+この練習例では、2回直しても合格しなければ保留。次の課題を自動で始めません。
+</p>
+</figure>
+
 <div class="grid"><div class="tile"><h3>レビュー役が確認すること</h3><ul><li>作業ブランチ・基準SHA・レビュー対象コミットを照合。</li><li>変<!--
 -->更2ファイルのみ、追加依存なし、仕様との一致。</li><li>通常・前後空白・空文字・空白のみの4ケースと境界条件。可能なら実行<!--
 -->役と別の検査を追加。</li><li>テスト実行環境、コマンド、終了コード、ログ。環境不足なら未実施とする。</li></ul></div><!--
@@ -984,6 +1772,78 @@ rel="noopener noreferrer">GitHubの保護ルール（プラン依存）</a></p>
 
 <section class="step" id="d7"><div class="head"><div class="n">7</div><div><div class="eyebrow">AUTOMATION · 任意</div><h2>必要になれば、指示役を定期的に起<!--
 -->動する</h2><p class="desc">定時で「起動」するだけではなく、実行を確認してから次の指示へ。まず短期間の試験。</p></div></div>
+<figure id="atlas-b4" class="atlas at-b">
+<figcaption class="at-cap">
+<span class="at-kicker">
+図解 B4　/　第2編　チーム運用
+</span>
+<strong class="at-title">
+定刻が来ても、前の作業が終わるまでは次を配らない
+</strong>
+</figcaption>
+<div class="at-queue">
+<div class="at-band">
+<span class="at-icon" aria-hidden="true">
+<svg viewBox="0 0 24 24" focusable="false">
+<circle cx="12" cy="12" r="9"/>
+<path d="M12 6v6l4 2"/>
+</svg>
+</span>
+<span>
+例：19時 → 20時 → 21時 → 22時（日本時間・最大4回）
+</span>
+</div>
+<div class="at-hop">
+各回の入口で、予定・前回の状態・今回の許可を照合
+</div>
+<div class="at-band at-gate">
+<span class="at-diamond" aria-hidden="true"></span>
+上から順に判定し、最初に当てはまる道へ
+</div>
+<div class="at-queue">
+<div class="at-cell hold">
+<span class="at-mark">
+①　停止指示・試験の期限または回数の上限 → 終了
+</span>
+<strong>
+次を起動しない
+</strong>
+<small>
+停止状態を記録。期限を勝手に延ばさない。
+</small>
+</div>
+<div class="at-cell muted">
+<span class="at-mark">
+②　前回未完・未受領・失敗・競合・許可不足 → 見送り
+</span>
+<strong>
+重複の割り当てはしない
+</strong>
+<small>
+状態や不足を記録。許可外の書き込みや、別の課題への自動移行をしない。
+</small>
+</div>
+<div class="at-cell good">
+<span class="at-mark">
+③　上記に該当せず、許可内・担当が空き → 最大1件
+</span>
+<strong>
+指示役 → 実行役 → 別レビュー役
+</strong>
+<small>
+実際の起動・受領・結果まで確認して記録する。
+</small>
+</div>
+</div>
+</div>
+<p class="at-note">
+<strong>
+予約があるだけでは、作業済みとは数えません。
+</strong>
+許可はリポジトリ・ブランチ・ファイル・期限ごと。定期起動の許可が、書き込み許可を兼ねるわけではありません。
+</p>
+</figure>
+
 <p>手動の1件試行で安全性と検証方法が確かめられた人向け。最初から毎日・無期限には設定しない。例として <b>明日の19:00、20:00<!--
 -->、21:00、22:00（JST）、最大4回</b> といった限定された枠を提案し、アカウントが対応する頻度・運用枠だけ実施することにします<!--
 -->。</p>
@@ -1019,6 +1879,105 @@ rel="noopener noreferrer">GitHubの保護ルール（プラン依存）</a></p>
 
 <section class="step" id="d8"><div class="head"><div class="n">8</div><div><div class="eyebrow">STOP & REPORT · 停止・連絡</div><h2>停止方法を決め、必要ならSl<!--
 -->ack報告を追加</h2><p class="desc">間違いを早めに止められることが、継続運用の基本。</p></div></div>
+<figure id="atlas-b5" class="atlas at-b">
+<figcaption class="at-cap">
+<span class="at-kicker">
+図解 B5　/　第2編　チーム運用
+</span>
+<strong class="at-title">
+止める対象は1つではなく、「今・委任先・次回」の3つ
+</strong>
+</figcaption>
+<div class="at-queue">
+<div class="at-band">
+<span class="at-icon" aria-hidden="true">
+<svg viewBox="0 0 24 24" focusable="false">
+<path d="m8 3-5 5v8l5 5h8l5-5V8l-5-5Z"/>
+<path d="M8 12h8"/>
+</svg>
+</span>
+<span>
+本人が停止を指示
+</span>
+</div>
+<div class="at-hop">
+以下をそれぞれ確認する
+</div>
+<div class="at-decision">
+<div class="at-cell at-stop">
+<span class="at-icon" aria-hidden="true">
+<svg viewBox="0 0 24 24" focusable="false">
+<rect x="4" y="4" width="16" height="16" rx="3"/>
+<path d="M10 8v8m4-8v8"/>
+</svg>
+</span>
+<span class="at-mark">
+①　今の作業
+</span>
+<strong>
+Dotでこの作業を停止
+</strong>
+<small>
+対象IDの作業を止め、同じIDが動き続けていないか確認。
+</small>
+</div>
+<div class="at-cell at-stop">
+<span class="at-icon" aria-hidden="true">
+<svg viewBox="0 0 24 24" focusable="false">
+<path d="M3 7h14m-4-4 4 4-4 4M21 17H7m4-4-4 4 4 4"/>
+</svg>
+</span>
+<span class="at-mark">
+②　すでに渡した作業
+</span>
+<strong>
+委任先を停止
+</strong>
+<small>
+対象IDの担当に停止を指示。別のWork／Codexなら該当する元タスクで停止。
+</small>
+</div>
+<div class="at-cell at-stop">
+<span class="at-icon" aria-hidden="true">
+<svg viewBox="0 0 24 24" focusable="false">
+<circle cx="12" cy="12" r="9"/>
+<path d="M12 6v6l4 2"/>
+</svg>
+</span>
+<span class="at-mark">
+③　これからの作業
+</span>
+<strong>
+定期予定を停止
+</strong>
+<small>
+このIDを動かす予定だけを無効化し、次回の実行が残っていないか確認。
+</small>
+</div>
+</div>
+<div class="at-hop">
+すべての状態を照合
+</div>
+<div class="at-band">
+<span class="at-icon" aria-hidden="true">
+<svg viewBox="0 0 24 24" focusable="false">
+<path d="M12 2 3.5 5v6c0 5.1 4.1 8.9 8.5 11 4.4-2.1 8.5-5.9 8.5-11V5Z"/>
+<path d="m8 12 2.6 2.6L16 9"/>
+</svg>
+</span>
+<span>
+停止済み／未確認を分けて報告。本人の指示なしに再開しない
+</span>
+</div>
+</div>
+<p class="at-note">
+<strong>
+Dotだけを止めても、委任先や次の予定は自動で止まるとは限りません。
+</strong>
+手元で停止を確かめられない対象は「未確認」のまま伝えます。
+</p>
+</figure>
+
 <h3>停止は3箇所を別々に確認</h3><ol><li>Dot本人の現在作業：Dotプロフィール等のPause操作。これだけでは別の委任タスクや定期予定は<!--
 -->止まらない。</li><li>既に起動したWork/Codex等：Activityで参照される元タスクを開き、その画面で停止。ネイティブの進行中担当もDo<!--
 -->tに停止を明示し、実行状態を確認。</li><li>今後の予定：Scheduled（予定）で対象の定期タスクをPause/Disable、不要になれば削除。実<!--
